@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Custom Glyph Alphabet</title>
+  <style>
+    body {
+      background: #111;
+      color: #eee;
+      font-family: monospace;
+      text-align: center;
+    }
+    canvas {
+      background: #222;
+      margin-top: 20px;
+      border: 1px solid #555;
+    }
+    input {
+      padding: 10px;
+      width: 300px;
+      margin-top: 15px;
+    }
+    button {
+      padding: 10px 20px;
+      margin-top: 10px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<h1>🔐 Your Secret Alphabet</h1>
+
+<input id="textInput" placeholder="Type message..." />
+<br>
+<button onclick="drawText()">Encode</button>
+<button onclick="download()">Download Image</button>
+
+<canvas id="c" width="800" height="300"></canvas>
+
+<script>
+const canvas = document.getElementById("c");
+const ctx = canvas.getContext("2d");
+
+// Your style-inspired symbols
+const glyphs = {
+  A: "┐•", B: "┐", C: "┘•", D: "┘",
+  E: "└•", F: "└", G: "┌•", H: "┌",
+  I: "=", J: "≡", K: "|•", L: "|",
+  M: "/\\", N: "/•", O: "O",
+  P: "┐|", Q: "┘|", R: "└|", S: "┌|",
+  T: "+", U: "∪", V: "V",
+  W: "VV", X: "X", Y: "Y", Z: "Z"
+};
+
+function drawText() {
+  const text = document.getElementById("textInput").value.toUpperCase();
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  ctx.fillStyle = "#0f0";
+  ctx.font = "30px monospace";
+
+  let x = 20;
+  let y = 100;
+
+  for (let char of text) {
+    if (glyphs[char]) {
+      ctx.fillText(glyphs[char], x, y);
+      x += 50;
+    } else {
+      x += 20;
+    }
+  }
+}
+
+function download() {
+  const link = document.createElement("a");
+  link.download = "glyph-text.png";
+  link.href = canvas.toDataURL();
+  link.click();
+}
+</script>
+
+</body>
+</html>
