@@ -1,85 +1,521 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Custom Glyph Alphabet</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Teshabet ·  Alphabet </title>
   <style>
+    * {
+      box-sizing: border-box;
+    }
+
     body {
-      background: #111;
-      color: #eee;
+      background: radial-gradient(circle at 20% 30%, #0a0c12, #030507);
+      color: #e3eaf9;
+      font-family: 'Segoe UI', 'Courier New', 'Fira Code', monospace;
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem 1rem;
+    }
+
+    .crypt-container {
+      max-width: 1100px;
+      width: 100%;
+      background: rgba(15, 20, 28, 0.75);
+      backdrop-filter: blur(2px);
+      border-radius: 2.5rem;
+      border: 1px solid rgba(90, 150, 200, 0.3);
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.05);
+      padding: 1.8rem 2rem 2rem 2rem;
+      transition: all 0.2s;
+    }
+
+    h1 {
+      font-size: 2.3rem;
+      font-weight: 500;
+      letter-spacing: 3px;
+      margin-top: 0;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(135deg, #e0f0ff, #b0d0ff);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 6px rgba(0,160,255,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .sub {
+      font-size: 0.85rem;
+      color: #8aa0c0;
+      border-bottom: 1px dashed #2a3a50;
+      display: inline-block;
+      padding-bottom: 6px;
+      margin-bottom: 1rem;
+    }
+
+    .legend-grid {
+      background: #0f131ecc;
+      border-radius: 1.6rem;
+      padding: 1rem 1.2rem;
+      margin: 1.2rem 0 1.8rem 0;
+      border: 1px solid #2c3f55;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 0.45rem 0.9rem;
       font-family: monospace;
-      text-align: center;
+      font-size: 1rem;
     }
-    canvas {
-      background: #222;
-      margin-top: 20px;
-      border: 1px solid #555;
+
+    .legend-item {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      background: #050a0f60;
+      padding: 4px 8px;
+      border-radius: 30px;
+      transition: 0.1s linear;
+      backdrop-filter: blur(2px);
     }
-    input {
-      padding: 10px;
-      width: 300px;
-      margin-top: 15px;
+
+    .legend-letter {
+      font-weight: bold;
+      color: #b9e2ff;
+      min-width: 32px;
+      font-size: 1.2rem;
+      letter-spacing: 1px;
     }
+
+    .legend-glyph {
+      font-family: monospace;
+      font-size: 1.35rem;
+      background: #10161f;
+      padding: 0px 10px;
+      border-radius: 28px;
+      color: #aaffdd;
+      letter-spacing: 2px;
+      border: 0.5px solid #2e577a;
+    }
+
+    .badge {
+      font-size: 0.7rem;
+      background: #1a2a38;
+      border-radius: 30px;
+      padding: 2px 8px;
+      margin-left: 8px;
+      color: #bbd9ff;
+    }
+
+    .io-panel {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin: 1.5rem 0 1.2rem;
+      align-items: flex-end;
+    }
+
+    .input-group {
+      flex: 3;
+      min-width: 200px;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+      color: #8bb9e0;
+    }
+
+    #textInput {
+      width: 100%;
+      background: #010a12;
+      border: 1px solid #2d5f7e;
+      padding: 12px 18px;
+      border-radius: 60px;
+      color: #caf0ff;
+      font-family: monospace;
+      font-size: 1.1rem;
+      outline: none;
+      transition: 0.2s;
+    }
+
+    #textInput:focus {
+      border-color: #6bb5ff;
+      box-shadow: 0 0 8px #2f7faa55;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
     button {
+      background: #111d2b;
+      border: 1px solid #2f6991;
       padding: 10px 20px;
-      margin-top: 10px;
+      border-radius: 3rem;
+      font-family: monospace;
+      font-weight: bold;
+      color: #cceeff;
       cursor: pointer;
+      transition: all 0.2s ease;
+      font-size: 0.9rem;
+      backdrop-filter: blur(4px);
+    }
+
+    button:hover {
+      background: #1e3f58;
+      border-color: #66b0ff;
+      color: white;
+      box-shadow: 0 0 8px #2f90c0;
+      transform: scale(0.97);
+    }
+
+    canvas {
+      background: #03090f;
+      border-radius: 24px;
+      width: 100%;
+      height: auto;
+      border: 1px solid #2e577a;
+      margin-top: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+    }
+
+    .footer-note {
+      font-size: 0.7rem;
+      text-align: center;
+      margin-top: 1.5rem;
+      color: #6f8aac;
+      border-top: 1px solid #1f3448;
+      padding-top: 1rem;
+    }
+
+    hr {
+      border-color: #1f3f55;
+      margin: 8px 0;
     }
   </style>
 </head>
 <body>
+<div class="crypt-container">
+  <h1>
+    ⚡ SECRET ALPHABET ⚡
+  </h1>
+  <div style="text-align: center; margin-bottom: 5px;">
+    <span class="sub">✦ based on image “sssssss.png” (A–H) + extended glyphic lore (I–Z) ✦</span>
+  </div>
 
-<h1>🔐 Your Secret Alphabet</h1>
+  <!-- live legend: dynamic mapping shown in clean style -->
+  <div id="legendContainer" class="legend-grid"></div>
 
-<input id="textInput" placeholder="Type message..." />
-<br>
-<button onclick="drawText()">Encode</button>
-<button onclick="download()">Download Image</button>
+  <div class="io-panel">
+    <div class="input-group">
+      <label>📜 ENCODE YOUR MESSAGE →</label>
+      <input type="text" id="textInput" placeholder="Type any word, phrase, or secret..." value="ANCIENT CODE">
+    </div>
+    <div class="button-group">
+      <button onclick="drawEncodedMessage()">⟡ ENCODE ⟡</button>
+      <button onclick="downloadGlyphCanvas()">⬇ SAVE AS IMAGE</button>
+    </div>
+  </div>
 
-<canvas id="c" width="800" height="300"></canvas>
+  <canvas id="glyphCanvas" width="900" height="320" style="width:100%; height:auto; max-width:900px; aspect-ratio:900/320"></canvas>
+  <div class="footer-note">
+    🔮 custom alphabet · A–H derived from original image glyphs (corner+dots) · I–Z forged in same cipher style 🔮
+  </div>
+</div>
 
 <script>
-const canvas = document.getElementById("c");
-const ctx = canvas.getContext("2d");
-
-// Your style-inspired symbols
-const glyphs = {
-  A: "┐•", B: "┐", C: "┘•", D: "┘",
-  E: "└•", F: "└", G: "┌•", H: "┌",
-  I: "=", J: "≡", K: "|•", L: "|",
-  M: "/\\", N: "/•", O: "O",
-  P: "┐|", Q: "┘|", R: "└|", S: "┌|",
-  T: "+", U: "∪", V: "V",
-  W: "VV", X: "X", Y: "Y", Z: "Z"
-};
-
-function drawText() {
-  const text = document.getElementById("textInput").value.toUpperCase();
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-  ctx.fillStyle = "#0f0";
-  ctx.font = "30px monospace";
-
-  let x = 20;
-  let y = 100;
-
-  for (let char of text) {
-    if (glyphs[char]) {
-      ctx.fillText(glyphs[char], x, y);
-      x += 50;
-    } else {
-      x += 20;
+  (function() {
+    // --------------------------------------------------------------
+    // SECRET ALPHABET MAPPING
+    // --------------------------------------------------------------
+    // The first 8 letters (A–H) are directly inspired by the visual
+    // language found in the uploaded image "sssssss.png".
+    // The remaining letters (I–Z) extend the same aesthetic:
+    // - box-drawing corners + dot modifiers
+    // - symmetrical variations, line strokes, and density patterns
+    // - consistent with the "secret alphabet" cryptic feel.
+    // --------------------------------------------------------------
+    
+    const SECRET_GLYPHS = {
+      // === A–H : IMAGE-DERIVED GLYPHS (from sssssss.png design language) ===
+      A: "┐•",      // corner up-right + dot
+      B: "┐••",     // corner + double dot (denser)
+      C: "┘•",      // corner down-right + dot
+      D: "┘••",     // corner down-right + double dot
+      E: "└•",      // corner down-left + single dot
+      F: "└••",     // corner down-left + double dot
+      G: "┌•",      // corner up-left + single dot
+      H: "┌••",     // corner up-left + double dot
+      
+      // === I–Z : EXTENDED ALPHABET (consistent modular style) ===
+      I: "─•",      // horizontal dash + dot (light)
+      J: "─••",     // horizontal + double dot
+      K: "│•",      // vertical bar + dot
+      L: "│••",     // vertical bar + double dot
+      M: "┐─",      // corner + horizontal extension
+      N: "┘─",      // down-right corner + dash
+      O: "└─",      // down-left corner + dash
+      P: "┌─",      // up-left corner + dash
+      Q: "┐─•",     // corner + dash + dot (triadic)
+      R: "┘─•",     // symmetric variation
+      S: "└─•",     
+      T: "┌─•",
+      U: "┐─••",    // heavy corner variant
+      V: "┘─••",
+      W: "└─••",
+      X: "┌─••",
+      Y: "┼",       // crossing symbol
+      Z: "╬"        // bold crossing (finale)
+    };
+    
+    // fallback for unmapped chars (display as '?')
+    const FALLBACK_GLYPH = "◈";
+    
+    // Helper: get glyph for uppercase character, handle spaces specially
+    function getGlyphForChar(ch) {
+      if (ch === ' ') return ' ';    // space is preserved as spacing element
+      const upper = ch.toUpperCase();
+      if (SECRET_GLYPHS.hasOwnProperty(upper)) {
+        return SECRET_GLYPHS[upper];
+      }
+      return FALLBACK_GLYPH;
     }
-  }
-}
-
-function download() {
-  const link = document.createElement("a");
-  link.download = "glyph-text.png";
-  link.href = canvas.toDataURL();
-  link.click();
-}
+    
+    // ---------- canvas setup ----------
+    const canvas = document.getElementById("glyphCanvas");
+    const ctx = canvas.getContext("2d");
+    
+    // dynamic sizing: set canvas dimensions for high-res export (retina ready)
+    function setCanvasSize() {
+      const containerWidth = Math.min(900, canvas.parentElement.clientWidth - 20);
+      canvas.width = 900;
+      canvas.height = 320;
+      canvas.style.width = `${containerWidth}px`;
+      canvas.style.height = 'auto';
+    }
+    window.addEventListener('resize', () => setCanvasSize());
+    setCanvasSize();
+    
+    // draw wrapped text with automatic line breaking & proper glyph spacing
+    function drawEncodedMessage() {
+      const rawText = document.getElementById("textInput").value;
+      if (!rawText && rawText !== "") {
+        // empty? just clear & show placeholder?
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = "#6f8aac";
+        ctx.font = "18px monospace";
+        ctx.fillText("⤹ type something & press ENCODE ⤸", 30, 70);
+        return;
+      }
+      
+      const inputStr = rawText;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      
+      // background subtle grid (aesthetic)
+      ctx.save();
+      ctx.globalAlpha = 0.2;
+      ctx.strokeStyle = "#3c6e8f";
+      ctx.lineWidth = 0.5;
+      for (let i = 0; i < canvas.width; i += 30) {
+        ctx.beginPath();
+        ctx.moveTo(i, 0);
+        ctx.lineTo(i, canvas.height);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(0, i % canvas.height);
+        ctx.lineTo(canvas.width, i % canvas.height);
+        ctx.stroke();
+      }
+      ctx.restore();
+      
+      // main text style
+      ctx.font = "32px 'Courier New', 'Fira Code', monospace";
+      ctx.fillStyle = "#c0ffd0";
+      ctx.shadowBlur = 0;
+      ctx.shadowColor = "transparent";
+      
+      let x = 28;
+      let y = 68;
+      const lineHeight = 58;
+      const extraSpacing = 14;   // additional pixels between glyph clusters
+      const rightMargin = 30;
+      
+      // helper to draw a glyph cluster (string) at (x,y) and return width
+      function drawGlyphAt(glyphStr, posX, posY) {
+        if (!glyphStr || glyphStr === '') return 0;
+        // special handling: space glyph returns fixed space width
+        if (glyphStr === ' ') {
+          const spaceWidth = 28;
+          return spaceWidth;
+        }
+        ctx.fillStyle = "#caffdd";
+        ctx.font = "32px 'Courier New', 'Fira Code', monospace";
+        // subtle neon effect
+        ctx.shadowBlur = 3;
+        ctx.shadowColor = "#1effbc40";
+        ctx.fillText(glyphStr, posX, posY);
+        ctx.shadowBlur = 0;
+        // measure actual width of the glyph string
+        const metrics = ctx.measureText(glyphStr);
+        return metrics.width;
+      }
+      
+      let currentX = x;
+      let currentY = y;
+      
+      for (let idx = 0; idx < inputStr.length; idx++) {
+        const ch = inputStr[idx];
+        const glyph = getGlyphForChar(ch);
+        
+        // measure glyph width (space is fixed gap)
+        let glyphWidth = 0;
+        if (glyph === ' ') {
+          glyphWidth = 32;   // consistent space gap
+        } else {
+          ctx.font = "32px 'Courier New', 'Fira Code', monospace";
+          glyphWidth = ctx.measureText(glyph).width;
+        }
+        
+        const advance = glyphWidth + extraSpacing;
+        
+        // wrap line if needed (exceed canvas width - margins)
+        if (currentX + advance > canvas.width - rightMargin && glyph !== ' ') {
+          currentY += lineHeight;
+          currentX = x;
+          // if next line would exceed canvas height, stop drawing (avoid overflow)
+          if (currentY + 30 > canvas.height) {
+            ctx.fillStyle = "#ffaa88";
+            ctx.font = "16px monospace";
+            ctx.fillText("⚠ message truncated (canvas height) ⚠", x, canvas.height - 12);
+            break;
+          }
+        }
+        
+        // draw the glyph (or space gap)
+        if (glyph === ' ') {
+          // just advance without drawing
+          currentX += advance;
+        } else {
+          drawGlyphAt(glyph, currentX, currentY);
+          currentX += advance;
+        }
+        
+        // emergency break for extreme overflow
+        if (currentX > canvas.width + 200) break;
+      }
+      
+      // tiny signature (optional)
+      ctx.font = "12px monospace";
+      ctx.fillStyle = "#3b6f8e";
+      ctx.fillText("⟡ glyph cipher ⟡", canvas.width - 110, canvas.height - 12);
+    }
+    
+    // Render the alphabet legend dynamically (shows full mapping)
+    function renderLegend() {
+      const container = document.getElementById("legendContainer");
+      if (!container) return;
+      container.innerHTML = '';
+      // sort letters alphabetically
+      const sortedLetters = Object.keys(SECRET_GLYPHS).sort();
+      for (let letter of sortedLetters) {
+        const glyphValue = SECRET_GLYPHS[letter];
+        const div = document.createElement('div');
+        div.className = 'legend-item';
+        const letterSpan = document.createElement('span');
+        letterSpan.className = 'legend-letter';
+        letterSpan.textContent = letter;
+        const glyphSpan = document.createElement('span');
+        glyphSpan.className = 'legend-glyph';
+        glyphSpan.textContent = glyphValue;
+        div.appendChild(letterSpan);
+        div.appendChild(glyphSpan);
+        // mark A-H as "image-derived" note
+        if ('ABCDEFGH'.includes(letter)) {
+          const badge = document.createElement('span');
+          badge.className = 'badge';
+          badge.textContent = '📷 image';
+          div.appendChild(badge);
+        } else {
+          const badge = document.createElement('span');
+          badge.className = 'badge';
+          badge.textContent = '✧ extended';
+          div.appendChild(badge);
+        }
+        container.appendChild(div);
+      }
+      // also add fallback note
+      const fallbackDiv = document.createElement('div');
+      fallbackDiv.className = 'legend-item';
+      fallbackDiv.style.opacity = '0.7';
+      fallbackDiv.innerHTML = `<span class="legend-letter">?</span><span class="legend-glyph">${FALLBACK_GLYPH}</span><span class="badge">unknown char</span>`;
+      container.appendChild(fallbackDiv);
+    }
+    
+    // download canvas as PNG
+    function downloadGlyphCanvas() {
+      try {
+        // ensure any pending draw before capture? we call it with current canvas content
+        const link = document.createElement('a');
+        link.download = 'secret_glyph_cipher.png';
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+      } catch(e) {
+        console.warn("download error", e);
+        alert("could not save image, but canvas is ready");
+      }
+    }
+    
+    // draw initial example message on load
+    function initializeDisplay() {
+      renderLegend();
+      // set default text example that showcases A-H & I-Z
+      const inputField = document.getElementById("textInput");
+      if (inputField && !inputField.value) {
+        inputField.value = "MYSTIC ALPHABET";
+      }
+      drawEncodedMessage();
+    }
+    
+    // expose functions globally for buttons
+    window.drawEncodedMessage = drawEncodedMessage;
+    window.downloadGlyphCanvas = downloadGlyphCanvas;
+    
+    // also re-draw when input changes (optional, but manual encode gives control)
+    // attach event listener for "Enter" key in input field
+    const textInputElem = document.getElementById("textInput");
+    if (textInputElem) {
+      textInputElem.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          drawEncodedMessage();
+        }
+      });
+    }
+    
+    // additional reflow safeguard: when window resize, redraw last message
+    let lastDrawnValue = "";
+    function storeAndRedraw() {
+      const inputVal = document.getElementById("textInput")?.value || "";
+      drawEncodedMessage();
+    }
+    window.addEventListener('resize', () => {
+      setTimeout(() => {
+        drawEncodedMessage();
+      }, 30);
+    });
+    
+    // Final start
+    initializeDisplay();
+  })();
 </script>
-
 </body>
 </html>
